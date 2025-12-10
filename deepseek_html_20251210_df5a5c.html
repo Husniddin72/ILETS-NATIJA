@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Band Score Calculator | English Learners</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4a6fa5;
+            --primary-dark: #385d8a;
+            --secondary: #ff8c42;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border-radius: 12px;
+            --shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: var(--dark);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calculator-card, .results-card, .info-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .calculator-card:hover, .results-card:hover, .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--secondary);
+        }
+
+        .input-section {
+            margin-bottom: 1.8rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .skill-name {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .range-input {
+            width: 100%;
+            height: 12px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(to right, #e74c3c, #f39c12, #2ecc71, #27ae60);
+            border-radius: 10px;
+            outline: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .range-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--primary-dark);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .range-input::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--primary-dark);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .value-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .value-box {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 0.8rem 1.2rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            min-width: 80px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #dee2e6;
+            transform: scale(1.05);
+        }
+
+        .results-display {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .overall-score {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .band-level {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .score-item {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-item {
+            padding: 1.2rem;
+            background-color: var(--light);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .info-item h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .band-description {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed #eee;
+        }
+
+        .band-list {
+            list-style-type: none;
+            margin-top: 1rem;
+        }
+
+        .band-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .band-list li:last-child {
+            border-bottom: none;
+        }
+
+        .band-number {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 40px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #666;
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .highlight {
+            background-color: rgba(255, 140, 66, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .instructions {
+            background-color: #e8f4fc;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .instructions h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                gap: 1.5rem;
+            }
+            
+            .calculator-card, .results-card, .info-card {
+                padding: 1.5rem;
+            }
+            
+            .overall-score {
+                font-size: 4rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-globe-americas"></i> IELTS Band Score Calculator</h1>
+            <p>Perfect tool for English learners to calculate IELTS scores from beginner to advanced levels. Get accurate band scores and understand what they mean for your English proficiency.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Calculator Section -->
+            <div class="calculator-card">
+                <h2 class="card-title"><i class="fas fa-calculator"></i> IELTS Score Calculator</h2>
+                
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle"></i> How to Use</h4>
+                    <p>Adjust the sliders for each IELTS component to your estimated scores. The overall band score will be calculated automatically. Scores range from 0 (non-user) to 9 (expert user).</p>
+                </div>
+                
+                <div class="input-section">
+                    <!-- Listening -->
+                    <div class="input-group">
+                        <label><span class="skill-name">Listening</span> - How well do you understand spoken English?</label>
+                        <input type="range" min="0" max="9" step="0.5" value="5.5" class="range-input" id="listening-slider">
+                        <div class="value-display">
+                            <span>Beginner (0-3)</span>
+                            <div class="value-box" id="listening-value">5.5</div>
+                            <span>Expert (9)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Reading -->
+                    <div class="input-group">
+                        <label><span class="skill-name">Reading</span> - How well do you understand written English?</label>
+                        <input type="range" min="0" max="9" step="0.5" value="5.5" class="range-input" id="reading-slider">
+                        <div class="value-display">
+                            <span>Beginner (0-3)</span>
+                            <div class="value-box" id="reading-value">5.5</div>
+                            <span>Expert (9)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Writing -->
+                    <div class="input-group">
+                        <label><span class="skill-name">Writing</span> - How well can you produce written English?</label>
+                        <input type="range" min="0" max="9" step="0.5" value="5.0" class="range-input" id="writing-slider">
+                        <div class="value-display">
+                            <span>Beginner (0-3)</span>
+                            <div class="value-box" id="writing-value">5.0</div>
+                            <span>Expert (9)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Speaking -->
+                    <div class="input-group">
+                        <label><span class="skill-name">Speaking</span> - How well can you communicate verbally in English?</label>
+                        <input type="range" min="0" max="9" step="0.5" value="5.5" class="range-input" id="speaking-slider">
+                        <div class="value-display">
+                            <span>Beginner (0-3)</span>
+                            <div class="value-box" id="speaking-value">5.5</div>
+                            <span>Expert (9)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="calculate-btn">
+                        <i class="fas fa-calculator"></i> Calculate Band Score
+                    </button>
+                    <button class="btn btn-secondary" id="reset-btn">
+                        <i class="fas fa-redo"></i> Reset Scores
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="results-card">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Your IELTS Results</h2>
+                
+                <div class="results-display">
+                    <h3>Overall Band Score</h3>
+                    <div class="overall-score" id="overall-score">5.5</div>
+                    <div class="band-level" id="band-level">Modest User</div>
+                    <p>This score is calculated as the average of your four component scores, rounded to the nearest half or whole band.</p>
+                    
+                    <div class="score-details">
+                        <div class="score-item">
+                            <div class="score-value" id="listening-result">5.5</div>
+                            <div class="score-label">Listening</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-value" id="reading-result">5.5</div>
+                            <div class="score-label">Reading</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-value" id="writing-result">5.0</div>
+                            <div class="score-label">Writing</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-value" id="speaking-result">5.5</div>
+                            <div class="score-label">Speaking</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="band-description">
+                    <h4><i class="fas fa-layer-group"></i> What Your Band Score Means</h4>
+                    <p id="band-description-text">You are a <span class="highlight">modest user</span> of English. You have partial command of the language, coping with overall meaning in most situations, though you are likely to make many mistakes. You should be able to handle basic communication in your own field.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Information Section -->
+        <div class="info-card" style="margin-top: 2.5rem;">
+            <h2 class="card-title"><i class="fas fa-info-circle"></i> IELTS Band Score Information</h2>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4><i class="fas fa-calculator"></i> How Scores Are Calculated</h4>
+                    <p>IELTS band scores are calculated by taking the average of the four component scores (Listening, Reading, Writing, Speaking). The average is rounded to the nearest half or whole band according to official IELTS rules.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-bullseye"></i> Why Band Scores Matter</h4>
+                    <p>Band scores determine your English proficiency level. Universities, employers, and immigration authorities use these scores to assess if your English level meets their requirements.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-graduation-cap"></i> For English Learners</h4>
+                    <p>This calculator helps you understand where you stand and what scores you need to achieve your goals. Track your progress from beginner to advanced levels!</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-trophy"></i> Achieving Higher Scores</h4>
+                    <p>Regular practice, vocabulary building, and familiarizing yourself with the test format are key to improving your IELTS band score.</p>
+                </div>
+            </div>
+            
+            <div class="band-description">
+                <h4><i class="fas fa-list-ol"></i> IELTS Band Scale Overview</h4>
+                <ul class="band-list">
+                    <li><span class="band-number">9</span> <span>Expert User</span></li>
+                    <li><span class="band-number">8</span> <span>Very Good User</span></li>
+                    <li><span class="band-number">7</span> <span>Good User</span></li>
+                    <li><span class="band-number">6</span> <span>Competent User</span></li>
+                    <li><span class="band-number">5</span> <span>Modest User</span></li>
+                    <li><span class="band-number">4</span> <span>Limited User</span></li>
+                    <li><span class="band-number">3</span> <span>Extremely Limited User</span></li>
+                    <li><span class="band-number">2</span> <span>Intermittent User</span></li>
+                    <li><span class="band-number">1</span> <span>Non-User</span></li>
+                    <li><span class="band-number">0</span> <span>Did not attempt the test</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>IELTS Band Score Calculator &copy; 2023 | Designed for English learners worldwide</p>
+            <p>This tool provides estimates based on official IELTS scoring methods. Actual test scores may vary.</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const listeningSlider = document.getElementById('listening-slider');
+        const readingSlider = document.getElementById('reading-slider');
+        const writingSlider = document.getElementById('writing-slider');
+        const speakingSlider = document.getElementById('speaking-slider');
+        
+        const listeningValue = document.getElementById('listening-value');
+        const readingValue = document.getElementById('reading-value');
+        const writingValue = document.getElementById('writing-value');
+        const speakingValue = document.getElementById('speaking-value');
+        
+        const listeningResult = document.getElementById('listening-result');
+        const readingResult = document.getElementById('reading-result');
+        const writingResult = document.getElementById('writing-result');
+        const speakingResult = document.getElementById('speaking-result');
+        
+        const overallScore = document.getElementById('overall-score');
+        const bandLevel = document.getElementById('band-level');
+        const bandDescriptionText = document.getElementById('band-description-text');
+        
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        
+        // Band descriptions
+        const bandDescriptions = {
+            9: {
+                level: "Expert User",
+                description: "You have <span class='highlight'>full operational command</span> of the English language. Your use of English is appropriate, accurate and fluent, and you show complete understanding."
+            },
+            8.5: {
+                level: "Very Good User",
+                description: "You have <span class='highlight'>fully operational command</span> of the language with only occasional unsystematic inaccuracies. You handle complex detailed argumentation well."
+            },
+            8: {
+                level: "Very Good User",
+                description: "You have <span class='highlight'>fully operational command</span> of the language with only occasional unsystematic inaccuracies. You handle complex detailed argumentation well."
+            },
+            7.5: {
+                level: "Good User",
+                description: "You have <span class='highlight'>operational command</span> of the language, though with occasional inaccuracies. You generally handle complex language well and understand detailed reasoning."
+            },
+            7: {
+                level: "Good User",
+                description: "You have <span class='highlight'>operational command</span> of the language, though with occasional inaccuracies. You generally handle complex language well and understand detailed reasoning."
+            },
+            6.5: {
+                level: "Competent User",
+                description: "You have an <span class='highlight'>effective command</span> of the language despite some inaccuracies. You can use and understand fairly complex language, particularly in familiar situations."
+            },
+            6: {
+                level: "Competent User",
+                description: "You have an <span class='highlight'>effective command</span> of the language despite some inaccuracies. You can use and understand fairly complex language, particularly in familiar situations."
+            },
+            5.5: {
+                level: "Modest User",
+                description: "You have a <span class='highlight'>partial command</span> of the language, and cope with overall meaning in most situations, though you are likely to make many mistakes. You should be able to handle basic communication in your own field."
+            },
+            5: {
+                level: "Modest User",
+                description: "You have a <span class='highlight'>partial command</span> of the language, and cope with overall meaning in most situations, though you are likely to make many mistakes. You should be able to handle basic communication in your own field."
+            },
+            4.5: {
+                level: "Limited User",
+                description: "Your <span class='highlight'>basic competence</span> is limited to familiar situations. You frequently show problems in understanding and expression. You are not able to use complex language."
+            },
+            4: {
+                level: "Limited User",
+                description: "Your <span class='highlight'>basic competence</span> is limited to familiar situations. You frequently show problems in understanding and expression. You are not able to use complex language."
+            },
+            3.5: {
+                level: "Extremely Limited User",
+                description: "You <span class='highlight'>convey and understand</span> only general meaning in very familiar situations. There are frequent breakdowns in communication."
+            },
+            3: {
+                level: "Extremely Limited User",
+                description: "You <span class='highlight'>convey and understand</span> only general meaning in very familiar situations. There are frequent breakdowns in communication."
+            },
+            2.5: {
+                level: "Intermittent User",
+                description: "You have <span class='highlight'>great difficulty</span> understanding spoken and written English. You can only communicate the most basic information."
+            },
+            2: {
+                level: "Intermittent User",
+                description: "You have <span class='highlight'>great difficulty</span> understanding spoken and written English. You can only communicate the most basic information."
+            },
+            1.5: {
+                level: "Non-User",
+                description: "You have <span class='highlight'>no ability</span> to use the language beyond possibly a few isolated words. You cannot communicate in English."
+            },
+            1: {
+                level: "Non-User",
+                description: "You have <span class='highlight'>no ability</span> to use the language beyond possibly a few isolated words. You cannot communicate in English."
+            },
+            0: {
+                level: "Did not attempt the test",
+                description: "You did not answer any questions or provide any information to assess."
+            }
+        };
+        
+        // Initialize display values
+        listeningValue.textContent = listeningSlider.value;
+        readingValue.textContent = readingSlider.value;
+        writingValue.textContent = writingSlider.value;
+        speakingValue.textContent = speakingSlider.value;
+        
+        // Update sliders and display values
+        function updateSliderValue(slider, display) {
+            display.textContent = slider.value;
+        }
+        
+        // Calculate overall band score
+        function calculateOverallScore() {
+            const listening = parseFloat(listeningSlider.value);
+            const reading = parseFloat(readingSlider.value);
+            const writing = parseFloat(writingSlider.value);
+            const speaking = parseFloat(speakingSlider.value);
+            
+            // Calculate average
+            let average = (listening + reading + writing + speaking) / 4;
+            
+            // Round to nearest 0.5 according to IELTS rules
+            // IELTS rounds to the nearest half band (0.5 increments)
+            const roundedAverage = Math.round(average * 2) / 2;
+            
+            // Ensure we don't exceed 9.0
+            const finalScore = Math.min(9.0, roundedAverage);
+            
+            // Update component result displays
+            listeningResult.textContent = listening;
+            readingResult.textContent = reading;
+            writingResult.textContent = writing;
+            speakingResult.textContent = speaking;
+            
+            // Update overall score display
+            overallScore.textContent = finalScore.toFixed(1);
+            
+            // Find the closest band description (since we have descriptions for specific scores)
+            let bandKey = finalScore.toFixed(1);
+            
+            // If exact key doesn't exist, find the closest one
+            if (!bandDescriptions[bandKey]) {
+                // Check for half scores first, then round to nearest whole number
+                if (finalScore % 1 !== 0) {
+                    // Try rounding to nearest 0.5
+                    bandKey = (Math.round(finalScore * 2) / 2).toFixed(1);
+                } else {
+                    bandKey = finalScore.toFixed(1);
+                }
+                
+                // If still not found, use the floor value
+                if (!bandDescriptions[bandKey]) {
+                    bandKey = Math.floor(finalScore).toFixed(1);
+                }
+            }
+            
+            // Update band level and description
+            const bandInfo = bandDescriptions[bandKey] || bandDescriptions["5.5"];
+            bandLevel.textContent = bandInfo.level;
+            bandDescriptionText.innerHTML = bandInfo.description;
+            
+            // Change color of overall score based on band
+            if (finalScore >= 7.5) {
+                overallScore.style.color = "#27ae60"; // Green for high scores
+            } else if (finalScore >= 6.0) {
+                overallScore.style.color = "#4a6fa5"; // Blue for medium-high scores
+            } else if (finalScore >= 4.5) {
+                overallScore.style.color = "#ff8c42"; // Orange for medium scores
+            } else {
+                overallScore.style.color = "#e74c3c"; // Red for low scores
+            }
+        }
+        
+        // Reset all sliders to default values
+        function resetScores() {
+            listeningSlider.value = 5.5;
+            readingSlider.value = 5.5;
+            writingSlider.value = 5.0;
+            speakingSlider.value = 5.5;
+            
+            listeningValue.textContent = "5.5";
+            readingValue.textContent = "5.5";
+            writingValue.textContent = "5.0";
+            speakingValue.textContent = "5.5";
+            
+            calculateOverallScore();
+        }
+        
+        // Event listeners for sliders
+        listeningSlider.addEventListener('input', () => updateSliderValue(listeningSlider, listeningValue));
+        readingSlider.addEventListener('input', () => updateSliderValue(readingSlider, readingValue));
+        writingSlider.addEventListener('input', () => updateSliderValue(writingSlider, writingValue));
+        speakingSlider.addEventListener('input', () => updateSliderValue(speakingSlider, speakingValue));
+        
+        // Event listener for calculate button
+        calculateBtn.addEventListener('click', calculateOverallScore);
+        
+        // Event listener for reset button
+        resetBtn.addEventListener('click', resetScores);
+        
+        // Calculate initial score on page load
+        document.addEventListener('DOMContentLoaded', calculateOverallScore);
+        
+        // Add animation to the overall score when calculated
+        function animateScore() {
+            overallScore.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                overallScore.style.transform = "scale(1)";
+            }, 300);
+        }
+        
+        // Update calculate button to include animation
+        calculateBtn.addEventListener('click', () => {
+            calculateOverallScore();
+            animateScore();
+        });
+    </script>
+</body>
+</html>
